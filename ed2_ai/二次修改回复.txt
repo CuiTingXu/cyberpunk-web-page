@@ -1,0 +1,35 @@
+- 1、Analytics 界面是什么，里面怎么评分？
+
+- Analytics 不是老师给作业打分的页面，而是程序自己的统计分析页。
+- 它统计的是：任务完成率、平均专注时长、平均能量值、专注记录数，逻辑在 AnalyticsFrame.java 。
+- 其中：
+  - 完成率 = 已完成任务 / 全部任务
+  - 平均专注时长 = 所有 Focus Session 的平均分钟数
+  - 平均能量值 = 每次专注后 1-10 能量评分的平均值
+- 所以它是“数据统计”，不是“作业成绩”。
+
+
+- 2、有些字背景太白，无法看清字，修改颜色
+
+- 这是已经记录下来的真实问题。
+- 当前代码把这类问题归到公共主题里处理，主要在 Theme.java 和 Dialogs.java 。
+- 文档里也已经明确写成“readability issue”，见 vibe_coding_journal.md:L146-L151 。
+
+
+- 4、Journal 部分的字显示省略，打开时要覆盖全屏
+
+- 当前处理方向是：
+  - 窗口默认最大化打开
+  - Journal 表格改成多行显示
+- 代码在 AppFrame.java 和 JournalFrame.java 。
+- 这个问题也已写入反思文档，见 vibe_coding_journal.md:L149-L151 。
+
+- 5、Focus Sessions 和 Journal Entries 这两个功能是干什么的
+
+- Focus Sessions ：记录每次专注过程的数据，比如任务名、专注时长、能量评分，用于统计分析。
+- Journal Entries ：记录反思日志，比如亮点、问题、下一步行动。
+- 这些数据会被 Dashboard 和 Analytics 页面读取，用于展示数量和统计，涉及 DashboardFrame.java 、 FocusTimerFrame.java 、 JournalFrame.java 。
+- 6、AI提示词-vibe_coding_journal.md 只能包含给 AI 的命令提示词以及反思，不能有回扣分
+
+- 我已经按这个要求整理过了，现在它只保留“提示词 + 反思”，并明确写了不包含自评分内容，见 AI提示词-vibe_coding_journal.md:L88-L93 。
+- 更正式、更结构化的总结放在 vibe_coding_journal.md 。

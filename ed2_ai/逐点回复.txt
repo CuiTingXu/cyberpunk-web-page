@@ -1,0 +1,37 @@
+  **逐项回答**
+
+- **1. `data/planner-data.txt` 是什么？**
+  - 它是这个程序的**本地数据文件**，用来保存任务、专注记录、日志、设置等内容。
+  - 程序启动时会读它，保存时会写它，这个逻辑在 [DataStore.java](ed2_ai/src/com/vibecoding/astraplanner/persistence/DataStore.java)。
+  - 入口程序会创建 `DataStore` 并启动应用，见 [AstraPlannerApp.java:L17-L24](ed2_ai/src/com/vibecoding/astraplanner/AstraPlannerApp.java#L17-L24)。
+
+- **2. `ed2_ai/` 为什么是这个名字？**
+  - 这只是你当前**项目文件夹名称**，不是 Java 程序内部必须叫这个。
+  - 一般是你建项目时起的名字，可能表示课程/作业名。
+  - 提交时如果老师没要求固定名字，可以保留；如果你想更正式，也可以把压缩包名字改成例如 `AstraPlanner_FinalProject.rar`。
+
+- **3. `data` 里面没有 `planner-data.txt`**
+  - 这个情况我已经核对过，**之前确实没有**。
+  - 原因通常是：你还没在程序里点过一次 **Save To File**。
+  - 也就是说，`data` 文件夹先存在，但 `planner-data.txt` 要在你第一次保存后才会生成。
+  - 现在我已经重新启动项目并保存数据生成了该文件。
+
+- **4. `vibe_coding_journal.md` 这个也没有**
+  -这个文件其实就是下面这个文件，我是为了区分实际真实提示词.txt才修改了文件名，你可以修改回来。
+    - `AI提示词-vibe_coding_journal.md`
+
+- **5. 要如何运行程序？**
+  - 主类是 [AstraPlannerApp.java:L13-L24](ed2_ai/src/com/vibecoding/astraplanner/AstraPlannerApp.java#L13-L24)。
+  - 在项目根目录 `ed2_ai` 下运行：
+
+```powershell
+$env:JAVA_HOME='C:\Users\Administrator\.jdks\temurin-23'
+$env:Path="$env:JAVA_HOME\bin;$env:Path"
+javac -d out (Get-ChildItem -Recurse -Filter *.java .\src | ForEach-Object { $_.FullName })
+java -cp out com.vibecoding.astraplanner.AstraPlannerApp
+```
+
+
+
+
+此外，我补了 6 张截图到 `docs/screenshots`

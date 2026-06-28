@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-cn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cyber UI - 作业示例</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="frame">
+    <header class="topbar">
+      <div class="logo">CYBERPUNK</div>
+      <nav class="nav">
+        <button data-target="home" class="active">首页</button>
+        <button data-target="gallery">画廊</button>
+        <button data-target="about">关于</button>
+      </nav>
+    </header>
+
+    <main class="viewport">
+      <div id="home" class="page active">
+        <h1>Mission Start</h1>
+        <p>这是主页示例，使用赛博朋克风边框与霓虹配色。</p>
+        <div class="thumbs">
+          <img src="微信图片_20260609201602_10_2434.png" alt="img1">
+          <img src="微信图片_20260609201602_11_2434.png" alt="img2">
+          <img src="微信图片_20260609201603_12_2434.png" alt="img3">
+        </div>
+      </div>
+
+      <div id="gallery" class="page">
+        <h1>Gallery</h1>
+        <p>画廊页面，展示图片和色彩风格。</p>
+        <div class="big">
+          <img src="微信图片_20260609201602_10_2434.png" alt="big1">
+        </div>
+      </div>
+
+      <div id="about" class="page">
+        <h1>About</h1>
+        <p>关于页面：在页面切换时会有缓冲动画。</p>
+      </div>
+    </main>
+
+    <footer class="bottombar">System Ready · 提示词：赛博朋克 霓虹 科技 边框 缓冲 动画</footer>
+
+    <!-- 角装饰（赛博风） -->
+    <div class="corners" aria-hidden="true">
+      <span class="c tl"></span>
+      <span class="c tr"></span>
+      <span class="c bl"></span>
+      <span class="c br"></span>
+    </div>
+
+    <!-- 缓冲动画覆盖层（包含内层用于渐变/模糊/噪点） -->
+    <div id="buffer" class="buffer"><div class="buffer-inner"></div></div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

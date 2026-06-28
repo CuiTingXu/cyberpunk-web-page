@@ -1,0 +1,63 @@
+/* 赛博朋克风格样式 */
+:root{
+  --bg1:#0b0220;
+  --neon-pink:#ff4ecf;
+  --neon-cyan:#33ffd6;
+  --accent:#8b5cff;
+  --glass: rgba(255,255,255,0.04);
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family: Inter,Segoe UI,Roboto, 'PingFang SC', 'Microsoft Yahei', sans-serif;background:linear-gradient(180deg,var(--bg1),#070218);color:#dbe6ff}
+
+.frame{
+  width:92vw;max-width:1100px;margin:3vh auto;padding:18px;border-radius:14px;position:relative;overflow:hidden;
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.15));
+  /* neon border using pseudo-elements */
+}
+
+.frame::before,.frame::after{
+  content:"";position:absolute;inset:0;border-radius:16px;pointer-events:none;z-index:6;
+}
+
+/* 外层霓虹边框效果 */
+.frame::before{
+  padding:2px; /* 内边距做为边框厚度 */
+  background:linear-gradient(90deg, rgba(51,255,214,0.12), rgba(255,78,207,0.12));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;mask-composite: exclude;
+  box-shadow: 0 0 40px rgba(255,78,207,0.08), inset 0 0 18px rgba(51,255,214,0.03);
+}
+
+/* 内层网格/边框线条 */
+.frame::after{
+  background: repeating-linear-gradient(90deg, rgba(255,255,255,0.02) 0 1px, transparent 1px 40px),
+              repeating-linear-gradient(0deg, rgba(255,255,255,0.01) 0 1px, transparent 1px 40px);
+  mix-blend-mode: overlay;opacity:0.6;filter:blur(2px);
+}
+
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:12px;z-index:10;position:relative}
+.logo{font-weight:800;letter-spacing:4px;color:var(--neon-pink);font-size:18px;text-shadow:0 0 10px rgba(255,78,207,0.6)}
+.nav button{background:transparent;border:1px solid transparent;color:rgba(255,255,255,0.7);padding:8px 12px;margin-left:8px;border-radius:8px;cursor:pointer;transition:all .25s}
+.nav button.active{color:var(--neon-cyan);box-shadow:0 6px 20px rgba(51,255,214,0.06);border:1px solid rgba(51,255,214,0.12);text-shadow:0 0 8px rgba(51,255,214,0.25)}
+
+.viewport{padding:18px;min-height:420px;position:relative;z-index:5}
+.page{display:none;opacity:0;transform:translateY(6px);transition:opacity .35s ease, transform .35s ease}
+.page.active{display:block;opacity:1;transform:none}
+
+h1{color:var(--neon-pink);font-size:34px;margin:6px 0;text-shadow:0 0 18px rgba(255,78,207,0.45)}
+p{color:#cbdcff;line-height:1.6}
+
+.thumbs{display:flex;gap:10px;margin-top:16px}
+.thumbs img{width:120px;height:80px;object-fit:cover;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,0.6);border:1px solid rgba(255,255,255,0.04);cursor:pointer;transition:transform .25s}
+.thumbs img:hover{transform:scale(1.04);box-shadow:0 10px 30px rgba(255,78,207,0.06)}
+
+.big img{width:100%;max-height:420px;object-fit:cover;border-radius:10px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 12px 40px rgba(139,92,255,0.08)}
+
+.bottombar{padding:10px 18px;border-top:1px solid rgba(255,255,255,0.02);font-size:13px;color:#92b3ff;display:flex;justify-content:space-between}
+
+/* 缓冲遮罩动画 */
+.buffer{position:absolute;inset:0;background:linear-gradient(135deg, rgba(255,78,207,0.08), rgba(51,255,214,0.06));pointer-events:none;opacity:0;transform:scale(1.02);transition:opacity .18s, transform .32s;z-index:12}
+.buffer.show{opacity:1;transform:scale(1);}
+
+/* 小屏幕适配 */
+@media (max-width:720px){.frame{width:96vw;padding:12px}.thumbs img{width:90px;height:60px}}

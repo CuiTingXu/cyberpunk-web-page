@@ -1,0 +1,6 @@
+[META]Student Designer|Momentum|2026-06-10
+[TASK]Finalize Swing project|Coursework|HIGH|IN_PROGRESS|2026-06-12|6|Complete all windows and documentation.
+[TASK]Prepare screenshots|Submission|MEDIUM|PLANNED|2026-06-13|2|Capture each window for README.
+[TASK]test|A|MEDIUM|COMPLETED|2026-06-11|1|none
+[SESSION]Finalize Swing project|50|9|2026-06-10T07:59:56.577975800
+[JOURNAL]2026-06-10|Designed a polished UI system.|Balancing feature depth and simplicity.|Review file persistence edge cases.
